@@ -1,0 +1,22 @@
+{
+  "title": "连接 PanHub 账户",
+  "title_en": "Connect PanHub Account",
+  "description": "打开 https://dev.hm84.de5.net/oauth/ 登录开发者账户并同意授权，页面会给出 access_token（形如 64 位十六进制字符串），复制粘贴到下方。有效期 30 天，到期后重新登录获取即可。",
+  "description_en": "Open https://dev.hm84.de5.net/oauth/, sign in and approve, then copy the access_token shown (a 64-char hex string) into the field below. Valid 30 days.",
+  "docUrl": "https://dev.hm84.de5.net/oauth/",
+  "docLabel": "打开授权页",
+  "docLabel_en": "Open auth page",
+  "fields": [
+    {
+      "key": "PANHUB_ACCESS_TOKEN",
+      "label": "access_token",
+      "label_en": "access_token",
+      "type": "password",
+      "required": true,
+      "placeholder": "粘贴授权页给出的 access_token",
+      "placeholder_en": "Paste the access_token from the auth page",
+      "description": "在授权页登录并同意授权后获得，勿泄露给他人。",
+      "description_en": "Obtained after signing in and approving at the auth page. Keep it private."
+    }
+  ]
+}
