@@ -1,0 +1,61 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "panhub-connector-token",
+  "version": "1.0.0",
+  "description": "PanHub 账户连接器（免开放平台登记版）：登录后拿 token 填入即可让 AI 读取账户、管理网站。",
+  "author": {
+    "name": "PanHub",
+    "url": "https://dev.hm84.de5.net/"
+  },
+  "homepage": "https://dev.hm84.de5.net/oauth/",
+  "keywords": ["panhub", "oauth", "connector", "token", "账户", "网站管理"],
+  "extensions": {
+    "ai.workbuddy": {
+      "schemaVersion": "1.0.0",
+      "display": {
+        "displayName": {
+          "zh": "PanHub 账户连接器（Token 版）",
+          "en": "PanHub Connector (Token)"
+        },
+        "description": {
+          "zh": "免开放平台登记：去授权页登录拿到 access_token 填入弹窗，即可让 AI 读取账户、管理你发布的网站。",
+          "en": "No open-platform registration needed: sign in at the auth page, paste the access token, and let AI read your account and manage your sites."
+        }
+      },
+      "connectors": [
+        {
+          "id": "panhub-connector-token.panhub",
+          "name": "panhub",
+          "displayName": {
+            "zh": "PanHub 账户",
+            "en": "PanHub Account"
+          },
+          "description": {
+            "zh": "读取账户、列出网站、发布/改名/删除网站、修改昵称。用 access_token 鉴权。",
+            "en": "Read account, list sites, publish/rename/delete sites, update nickname via access_token."
+          },
+          "provider": "panhub-token",
+          "auth": {
+            "type": "token"
+          }
+        }
+      ],
+      "setup": {
+        "mcpServers": {
+          "panhub": {
+            "auth": {
+              "type": "token",
+              "schema": "./ai.workbuddy/token-schema.json",
+              "headers": {
+                "Authorization": {
+                  "field": "PANHUB_ACCESS_TOKEN",
+                  "prefix": "Bearer "
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
